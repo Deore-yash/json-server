@@ -2,66 +2,35 @@
 
 ## Repository
 
-https://github.com/typicode/json-server
+- Upstream: https://github.com/typicode/json-server
+- QA branch: `qa-test-report`
 
-## Testing Environment
+## Test Environment
 
 - OS: Ubuntu
-- Runtime: Node.js v26.13.0
+- Node.js: v26.13.0
 - npm: v12.2.2
-- Package Manager: npm
 
-## Testing Status
+## Automated API Coverage
 
-- Repository cloned successfully.
-- Dependencies are present in `node_modules`.
-- `npm test` executed successfully.
-- `npm run typecheck` executed successfully.
-- `npm run lint` executed successfully.
-- `npm run build` executed successfully.
+`src/api.integration.test.ts` adds HTTP-level tests using the repository's built-in Node test runner and an isolated in-memory database. The suite verifies:
 
-## Test Results
+- GET filtering and related-resource embedding
+- POST creation, response status, and generated IDs
+- PUT replacement and PATCH partial updates
+- DELETE removal followed by a 404 lookup
+- 400 validation responses for invalid request bodies
 
-- Tests: 127
-- Passing: 127
-- Failing: 0
-- Skipped: 0
-- Duration: approximately 233 ms
+## Verification Results
 
-No test failure was reproduced in the current environment. The Node.js runtime is newer than the package minimum requirement (`>=22.12.0`), and all application, query, pagination, service, and adapter tests passed.
-
-## Conclusion
-
-The repository passes its test suite and validation commands in the current Ubuntu/npm environment. The earlier test failure could not be independently reproduced because the original failure details were not retained. A failure from a prior environment should be investigated from its exact command output, exit code, and runtime versions.
-															
-## Functional Testing Results
-- Total Tests: 127
-- Passed: 127
-- Failed: 0
-- Skipped: 0
-- Test Duration: 252 ms
-
-## Formatting Testing
-- Files Checked: 29
-- Result: Passed
-- Formatting Issues: 0
+| Command                                         | Result                                                                                       |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `npm test`                                      | Passed: 133 tests, 0 failures, 0 skipped (331 ms)                                            |
+| `npx oxfmt --check src/api.integration.test.ts` | Passed                                                                                       |
+| `npm run typecheck`                             | Passed                                                                                       |
+| `npm run lint`                                  | Passed: 0 warnings, 0 errors                                                                 |
+| `npm run fmt:check`                             | Not clean: 11 pre-existing files reported formatting issues; no formatting changes were made |
 
 ## Conclusion
-JSON Server successfully passed all 127 automated tests.
-Code formatting verification was also successful.
-## Functional Testing Results
-- Total Tests: 127
-- Passed: 127
-- Failed: 0
-- Skipped: 0
-- Test Duration: 252 ms
 
-## Formatting Testing
-- Files Checked: 29
-- Result: Passed
-- Formatting Issues: 0
-
-## Conclusion
-JSON Server successfully passed all 127 automated tests.
-Code formatting verification was also successful.
-
+The automated API test suite is passing and validates core GET, POST, PUT, PATCH, DELETE, and invalid-body behavior through live HTTP requests. Type checking and linting pass. The repository-wide formatting check remains non-clean because of unrelated existing files, which were intentionally left unchanged.
